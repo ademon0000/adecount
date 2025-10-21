@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сканирай ме</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 10%;
+    background-color: white;
+    color: black;
+  }
+  h1 {
+    font-size: 56px;
+    transition: color 0.4s;
+  }
+  .green {
+    color: green;
+  }
+  .qr {
+    width: 220px;
+    height: 220px;
+    margin-bottom: 30px;
+  }
+</style>
+</head>
+<body>
+  <img class="qr" id="qr" alt="QR Code">
+  <h1 id="status">СКАНИРАЙ МЕ</h1>
+
+  <script>
+    // Уникален идентификатор за брояча (можеш да смениш името)
+    const counterKey = 'presentation2025';
+
+    // Линк към новия брояч
+    const counterURL = `https://api.ninjacounter.workers.dev/?key=${counterKey}`;
+
+    // Генериране на QR код, който води към този линк
+    document.getElementById('qr').src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(counterURL)}`;
+
+    async function updateCounter() {
+      try {
+        const res = await fetch(counterURL);
+        const data = await res.json();
+        const status = document.getElementById('status');
+        status.textContent = `СКАНИРАНО: ${data.value}`;
+        status.classList.add('green');
+      } catch (e) {
+        console.error('Error:', e);
+      }
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 7000);
+  </script>
+</body>
+</html>
